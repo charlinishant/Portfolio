@@ -489,7 +489,7 @@ a.ribbon:hover { color: #000; }
 	content: " - ";
 	}
 .latest-from-blog h3 a {
-	font-size: 10px; color: #fff; letter-spacing: 2px;
+	font-size: 10px; color: #fff; letter-spacing: 2px,
 	}
 .latest-from-blog h3 a:hover {
 	opacity: .6;
@@ -592,9 +592,85 @@ a.ribbon:hover { color: #000; }
 	.latest-from-blog { bottom: 0; }
 }
 
-
-
-
+/* HOMEPAGE BOOK-COVER COMPOSITION */
+#home .cover {
+	background-position: center 18%;
+	background-size: cover;
+}
+#home .cover:before,
+#home .cover:after {
+	content: '';
+	position: absolute;
+	left: 0;
+	width: 100%;
+	z-index: 1;
+	pointer-events: none;
+}
+#home .cover:before {
+	top: 0;
+	height: 27%;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0));
+}
+#home .cover:after {
+	bottom: 0;
+	height: 32%;
+	background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, 0));
+}
+#home .cover h1,
+#home .cover h2,
+#home .cover h3,
+#home .cover .latest-from-blog,
+#home .cover .rm-button-open {
+	z-index: 3;
+}
+#home .cover h1 {
+	position: relative;
+	padding: .22em 0 .04em;
+	font-size: 56px;
+	text-shadow: 5px 5px 0 rgba(0, 0, 0, .28);
+}
+#home .cover h2 {
+	position: relative;
+	margin: 0;
+	font-size: 15px;
+}
+#home .cover > h3:nth-of-type(1) {
+	position: absolute;
+	bottom: 22px;
+	left: auto;
+	right: 5%;
+	width: 38%;
+	margin: 0;
+	text-align: right;
+}
+#home .cover > h3:nth-of-type(2) {
+	position: absolute;
+	bottom: 22px;
+	left: 5%;
+	right: auto;
+	width: 42%;
+	margin: 0;
+	text-align: left;
+}
+#home .cover .latest-from-blog {
+	bottom: 118px;
+	margin: 0;
+}
+#home .cover > h3:nth-of-type(2) {
+	position: absolute;
+	bottom: 8px;
+	left: 5%;
+	width: 42%;
+	margin: 0;
+	text-align: left;
+}
+#home .cover > h3:nth-of-type(2) span {
+	font-size: 20px;
+}
+@media screen and (max-width: 700px) {
+	#home .cover h1 { font-size: 46px; }
+	#home .cover h2 { font-size: 13px; }
+}
 
 /* ------------------------------------------ 
    ---------------------  CUSTOMIZATIONS */

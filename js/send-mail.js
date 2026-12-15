@@ -12,22 +12,19 @@
 				loader.css('display', 'block');
 				var formValues = $(this).serialize();
 				
-				$.post($(this).attr('action'), formValues, function(data)
+				$.post($(this).attr('action'), formValues, function()
 				{
-					if ( data == 'success' )
-					{
-						contactForm.clearForm();
-					}
-					else
-					{
-						$('.alert').addClass('error');
-					}
+					contactForm.clearForm();
+					$('.alert').removeClass('error').text('Message sent successfully!').fadeIn().delay(3000).fadeOut();
 					loader.hide();
-					$('.alert').fadeIn().delay(2000).fadeOut();
+				}).fail(function()
+				{
+					$('.alert').addClass('error').text('Message could not be sent. Please try again.').fadeIn().delay(3000).fadeOut();
+					loader.hide();
 				});
 			}
 			
-			return false
+			return false;
 		});
 	
 	});
